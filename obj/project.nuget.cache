@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "F8GsLcp6edA=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\MattOtto\\OneDrive - HATFIELD HOLDINGS (PTY) LTD\\Desktop\\Azure HashDash\\DiskScanner\\BarcodeScanner\\BarcodeScanner.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\MattOtto\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.23.0\\microsoft.visualstudio.azure.containers.tools.targets.1.23.0.nupkg.sha512",
+    "C:\\Users\\MattOtto\\.nuget\\packages\\sixlabors.imagesharp\\3.1.12\\sixlabors.imagesharp.3.1.12.nupkg.sha512",
+    "C:\\Users\\MattOtto\\.nuget\\packages\\tesseract\\5.2.0\\tesseract.5.2.0.nupkg.sha512",
+    "C:\\Users\\MattOtto\\.nuget\\packages\\zxing.net\\0.16.11\\zxing.net.0.16.11.nupkg.sha512"
+  ],
+  "logs": []
+}

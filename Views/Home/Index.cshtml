@@ -1,0 +1,82 @@
+﻿@model BarcodeScanner.Models.BarcodeResult
+
+@{
+    ViewData["Title"] = "Barcode Scanner";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Barcode Scanner</h1>
+    <p>Upload an image containing a barcode to decode it.</p>
+
+    <form method="post" enctype="multipart/form-data" asp-action="Scan">
+        <div class="mb-3">
+            <label for="imageFile" class="form-label">Select Image</label>
+            <input type="file" class="form-control" id="imageFile" name="imageFile" accept="image/*" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Scan Barcode</button>
+    </form>
+
+    @if (Model != null)
+    {
+        <hr />
+        <div class="mt-4">
+            @if (Model.Success)
+            {
+                <div class="alert alert-success">
+                    <h4>Decoding Successful!</h4>
+                    @if (!string.IsNullOrEmpty(Model.DecodedText))
+                    {
+                        <p><strong>Barcode Format:</strong> @Model.Format</p>
+                        @if (Model.ParsedLicense != null)
+                        {
+                            <h5>Parsed Vehicle License Information:</h5>
+                            <dl class="row">
+                                <dt class="col-sm-3">License Number:</dt>
+                                <dd class="col-sm-9">@Model.ParsedLicense.LicenseNumber</dd>
+                                <dt class="col-sm-3">Registration Number:</dt>
+                                <dd class="col-sm-9">@Model.ParsedLicense.RegistrationNumber</dd>
+                                <dt class="col-sm-3">License Plate:</dt>
+                                <dd class="col-sm-9">@Model.ParsedLicense.LicensePlate</dd>
+                                <dt class="col-sm-3">Vehicle Type:</dt>
+                                <dd class="col-sm-9">@Model.ParsedLicense.VehicleType</dd>
+                                <dt class="col-sm-3">Make:</dt>
+                                <dd class="col-sm-9">@Model.ParsedLicense.Make</dd>
+                                <dt class="col-sm-3">Model:</dt>
+                                <dd class="col-sm-9">@Model.ParsedLicense.Model</dd>
+                                <dt class="col-sm-3">Color:</dt>
+                                <dd class="col-sm-9">@Model.ParsedLicense.Color</dd>
+                                <dt class="col-sm-3">VIN:</dt>
+                                <dd class="col-sm-9">@Model.ParsedLicense.Vin</dd>
+                                <dt class="col-sm-3">Engine Number:</dt>
+                                <dd class="col-sm-9">@Model.ParsedLicense.EngineNumber</dd>
+                                <dt class="col-sm-3">Expiry Date:</dt>
+                                <dd class="col-sm-9">@Model.ParsedLicense.ExpiryDate</dd>
+                            </dl>
+                        }
+                        else
+                        {
+                            <p><strong>Barcode Text:</strong> @Model.DecodedText</p>
+                        }
+                    }
+                    @if (!string.IsNullOrEmpty(Model.OcrText))
+                    {
+                        <p><strong>OCR Text:</strong> @if (Model.OcrMatchesBarcode) { <span class="text-success">✓ Matches Barcode</span> } else { <span class="text-warning">⚠ May not match</span> }</p>
+                        <pre>@Model.OcrText</pre>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    <h4>Partial Results</h4>
+                    @if (!string.IsNullOrEmpty(Model.OcrText))
+                    {
+                        <p><strong>OCR Text:</strong></p>
+                        <pre>@Model.OcrText</pre>
+                    }
+                    <p>@Model.ErrorMessage</p>
+                </div>
+            }
+        </div>
+    }
+</div>
